@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toast Notification</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://kit.fontawesome.com/8a2489b13b.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="buttons">
+        <button onclick="showToast(successMssge)">Success</button>
+        <button onclick="showToast(errorMssge)">Error</button>
+        <button onclick="showToast(invalidMssge)">Invalid</button>
+    </div>
+    <div id="toastBox"></div>
+    <script>
+        const toastBox = document.getElementById("toastBox");
+        const successMssge = `<i class="fa-solid fa-circle-check"></i> Successfuly submitted ;)`;
+        const errorMssge = `<i class="fa-solid fa-circle-xmark"></i> Please fix the errors! :(`;
+        const invalidMssge = `<i class="fa-solid fa-circle-exclamation"></i> Invalid input, please try again :(`;
+
+        function showToast(message){
+            const toast = document.createElement("DIV");
+            toast.classList.add("toast");
+            toast.innerHTML= message;
+            toastBox.appendChild(toast);
+
+            if(message.includes("error")){
+                toast.classList.add("error");
+            }else if(message.includes("Invalid")){
+                toast.classList.add("invalid");
+            }
+
+            setTimeout(()=>{
+                toast.remove();
+            },6000);
+        }
+    </script>
+</body>
+</html>

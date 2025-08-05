@@ -1,0 +1,101 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Quicksand", sans-serif;
+}
+body{
+    background: #642B73;  /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #C6426E, #642B73);  /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #C6426E, #642B73); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+}
+.buttons{
+    margin: 50px;
+}
+.buttons button{
+    background: #39163dc5;
+    color: #fff;
+    font-size: 16px;
+    border: 0;
+    outline: 0;
+    width: 150px;
+    height: 50px;
+    border-radius: 10px;
+    margin: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.2);
+}
+button:nth-child(1):hover{
+    background: linear-gradient(to bottom, #39163dc5, #1a7065c5);
+    transform: scale(1.1);
+}
+button:nth-child(2):hover{
+    background: linear-gradient(to bottom, #39163dc5, #700f0fc5);
+    transform: scale(1.1);
+}
+button:nth-child(3):hover{
+    background: linear-gradient(to bottom, #39163dc5, #7a3608c5);
+    transform: scale(1.1);
+}
+#toastBox{
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 20px;
+}
+.toast{
+    width: 400px;
+    height: 80px;
+    background: #fff;
+    font-weight: 500;
+    margin: 15px 0;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+    display: flex;
+    position: relative;
+    align-items: center;
+    transform: translateX(100%);
+    animation: moveleft 0.5s linear forwards;
+}
+@keyframes moveleft {
+    100%{
+        transform: translateX(0);
+    }
+}
+.toast i{
+    margin: 0 20px;
+    font-size: 35px;
+    color: green;
+}
+.toast.error i{
+    color: red;
+}
+.toast.invalid i{
+    color: orange;
+}
+.toast::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 5px;
+    background: green;
+    animation: animat 5s linear forwards;
+}
+@keyframes animat {
+    100%{
+        width: 0;
+    }
+}
+.toast.error::after{
+    background: red;
+}
+.toast.invalid::after{
+    background: orange;
+}
